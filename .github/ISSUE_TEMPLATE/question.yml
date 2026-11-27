@@ -1,0 +1,27 @@
+name: Question
+description: Ask how to do something
+title: "[Question] "
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are **public**: please don't include personal information. The [instructions](https://9-sec.com/universal-pad-companion-apps/instruction/) may already answer it."
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Computer or TV (if relevant)
+      placeholder: e.g. Windows 11, Android TV box
+  - type: input
+    id: app_version
+    attributes:
+      label: Universal Pad app version
+  - type: input
+    id: device
+    attributes:
+      label: Phone and Android version

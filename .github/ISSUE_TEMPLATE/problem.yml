@@ -1,0 +1,44 @@
+name: Problem
+description: Something doesn't work
+title: "[Problem] "
+labels: [problem]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for reporting! Issues are **public**: please don't include personal information (PINs, IP addresses, names). Check the [FAQ](https://9-sec.com/universal-pad-companion-apps/faq/) first."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Connection
+      options: [Bluetooth, Wi-Fi (companion app), Not sure]
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Computer or TV
+      placeholder: e.g. Windows 11, macOS 15, Ubuntu 24.04 (KDE, X11), SVICloud 9P
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: Universal Pad app version
+      placeholder: e.g. 1.0 (filled in when you use "Send feedback" in the app)
+  - type: input
+    id: device
+    attributes:
+      label: Phone and Android version
+      placeholder: e.g. realme 12 5G, Android 16
+  - type: input
+    id: companion_version
+    attributes:
+      label: Companion version (Wi-Fi only)
+      placeholder: shown when the companion starts, e.g. 1.1
