@@ -26,6 +26,19 @@ phone app tap **Search for computers**, enter the PIN and tap **Use**.
 
 Step-by-step guide: <https://9-sec.com/universal-pad-companion-apps/install/>
 
+### Python version (no app download)
+
+Prefer running Python directly? [`python/universalpad.py`](python/universalpad.py) is the same companion as a single
+script: Python 3.6+, standard library only, same behaviour (all options except `--dry-run`).
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/mytc/universal-pad-companion/main/python/universalpad.py
+python3 universalpad.py          # Windows: py universalpad.py
+```
+
+On Linux it may ask for your password (to create the virtual mouse); on macOS allow Terminal in
+Privacy & Security → Accessibility.
+
 ## Options
 
 | Option | |
