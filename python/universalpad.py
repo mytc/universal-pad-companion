@@ -30,7 +30,7 @@ import sys
 import time
 
 PORT = 50505
-VERSION = "1.1"
+VERSION = "1.2"
 SESSION_TIMEOUT = 6.0
 
 # --------------------------------------------------------------------------- key tables
@@ -938,14 +938,19 @@ def running_version(port):
 CONFIG = os.path.join(os.path.expanduser("~"), ".universalpad_config")
 
 
-def asked_before():
-    return os.path.exists(CONFIG)
+def declined_before():
+    """True only if the user answered No (older versions also remembered failed / cancelled setups)."""
+    try:
+        with open(CONFIG) as f:
+            return "autostart=no" in f.read()
+    except OSError:
+        return False
 
 
-def remember_asked():
+def remember_declined():
     try:
         with open(CONFIG, "w") as f:
-            f.write("autostart_asked=1\n")
+            f.write("autostart=no\n")
     except OSError:
         pass
 
@@ -1108,10 +1113,11 @@ def main():
 
     # First run: offer to start automatically, so it never has to be started by hand.
     interactive = sys.stdin is not None and sys.stdin.isatty() and not a.no_ask
-    if interactive and not autostart_installed() and not asked_before():
+    if interactive and not autostart_installed() and not declined_before():
         print("Welcome to Universal Pad (Wi-Fi companion %s, Python).\n" % VERSION)
         yes = ask_yes("Start Universal Pad automatically every time this computer starts?")
-        remember_asked()
+        if not yes:
+            remember_declined()
         if yes:
             if linux_user:
                 print("This needs your password once.")
@@ -1142,6 +1148,9 @@ def main():
         print(" Security → Accessibility, or the cursor will not move.")
     if sys.platform.startswith("win"):
         print(" Windows: if asked, allow Python on Private networks.")
+    if not autostart_installed():
+        print(" Not set to start with the computer: it works while this window is open.")
+        print(" To start automatically:  python3 universalpad.py --install")
     print(" Waiting for the phone… (Ctrl+C to stop)\n")
     Server(backend, a.port, pin, a.name).run()
 

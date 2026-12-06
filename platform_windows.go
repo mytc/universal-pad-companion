@@ -130,3 +130,7 @@ func uninstallAutostart() {
 }
 
 func stopOldHint() string { return "Task Manager → end \"UniversalPad\"" }
+
+func installHint() string {
+	return "close this window, delete .universalpad_config in your user folder, open the file again and answer Yes"
+}

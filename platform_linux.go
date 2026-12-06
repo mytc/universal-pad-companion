@@ -146,3 +146,5 @@ func uninstallAutostart() {
 func stopOldHint() string {
 	return "pkill -f universalpad   (use sudo pkill -f universalpad if it was started with sudo)"
 }
+
+func installHint() string { return "./universalpad-linux --install   (asks for your password once)" }

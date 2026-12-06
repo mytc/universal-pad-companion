@@ -17,7 +17,7 @@ import (
 
 const defaultPort = 50505
 
-var version = "1.1"
+var version = "1.2"
 
 func logf(format string, a ...any) { fmt.Printf(format, a...) }
 
@@ -254,11 +254,16 @@ func main() {
 			return
 		}
 		interactive := isInteractive() && !*noAsk
-		_, statErr := os.Stat(configPath)
-		if interactive && !autostartInstalled() && os.IsNotExist(statErr) {
+		// Ask until set up, unless the user said No. (1.0/1.1 remembered "asked" even when the
+		// setup failed or was cancelled, so their old config file is ignored on purpose.)
+		cfg, _ := os.ReadFile(configPath)
+		declined := strings.Contains(string(cfg), "autostart=no")
+		if interactive && !autostartInstalled() && !declined {
 			fmt.Print("Welcome to Universal Pad (Wi-Fi companion " + version + ").\n\n")
 			yes := askYes("Start Universal Pad automatically every time this computer starts?")
-			os.WriteFile(configPath, []byte("autostart_asked=1\n"), 0644)
+			if !yes {
+				os.WriteFile(configPath, []byte("autostart=no\n"), 0644)
+			}
 			if yes {
 				if needsAdminToInstall() {
 					fmt.Println("This needs your password once.")
@@ -300,6 +305,10 @@ func main() {
 		}
 		for _, tip := range platformTips() {
 			fmt.Println(" " + tip)
+		}
+		if !autostartInstalled() {
+			fmt.Println(" Not set to start with the computer: it works while this window is open.")
+			fmt.Println(" To start automatically:  " + installHint())
 		}
 		fmt.Println(" Waiting for the phone… (close this window or Ctrl+C to stop)")
 		fmt.Println()

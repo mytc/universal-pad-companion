@@ -82,3 +82,5 @@ func uninstallAutostart() {
 }
 
 func stopOldHint() string { return "pkill -f universalpad" }
+
+func installHint() string { return "./UniversalPad-mac --install" }
